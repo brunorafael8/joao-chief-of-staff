@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>João Porto - Seu Assistente Pessoal de IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A5F59;
+            --primary-light: #0D8078;
+            --secondary: #2D5B88;
+            --accent: #F4A261;
+            --bg-light: #FDFBF7;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A2B3C;
+            --text-medium: #4A5568;
+            --text-light: #718096;
+            --gradient-1: linear-gradient(135deg, #0A5F59 0%, #0D8078 100%);
+            --gradient-2: linear-gradient(135deg, #2D5B88 0%, #4A90C7 100%);
+            --gradient-accent: linear-gradient(135deg, #F4A261 0%, #E76F51 100%);
+            --shadow-soft: 0 8px 32px rgba(10, 95, 89, 0.08);
+            --shadow-medium: 0 12px 48px rgba(10, 95, 89, 0.12);
+            --shadow-strong: 0 20px 64px rgba(10, 95, 89, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.15);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Section Container */
+        .section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: var(--bg-white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-medium);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .problem-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .problem-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .problem-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-family: 'Fraunces', serif;
+        }
+
+        .problem-description {
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .solution-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .solution-header {
+            padding: 3rem 2.5rem 2rem;
+            background: var(--gradient-1);
+            color: white;
+            position: relative;
+        }
+
+        .solution-card:nth-child(2) .solution-header {
+            background: var(--gradient-2);
+        }
+
+        .solution-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .solution-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Fraunces', serif;
+        }
+
+        .solution-body {
+            padding: 2.5rem;
+        }
+
+        .solution-features {
+            list-style: none;
+        }
+
+        .solution-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            color: var(--text-medium);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .solution-features li:last-child {
+            border-bottom: none;
+        }
+
+        .solution-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            max-width: 900px;
+            margin: 4rem auto;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--accent) 100%);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+            opacity: 0;
+            animation: fadeInTimeline 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInTimeline {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 0;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-content {
+            width: calc(50% - 2rem);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .timeline-time {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: var(--text-medium);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 2rem;
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            border: 4px solid var(--bg-light);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px rgba(244, 162, 97, 0.2);
+            z-index: 2;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .benefit-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .benefit-number {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-label {
+            color: var(--text-medium);
+            font-size: 1rem;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .benefit-change {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(10, 95, 89, 0.08);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-1);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 2rem;
+            box-shadow: 0 8px 24px rgba(10, 95, 89, 0.25);
+            position: relative;
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            top: -8px;
+            left: -8px;
+            opacity: 0.3;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            font-family: 'Fraunces', serif;
+        }
+
+        .step-description {
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* Investment Section */
+        .investment-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            background: white;
+            border-radius: 32px;
+            padding: 4rem 3rem;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .investment-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--gradient-accent);
+        }
+
+        .investment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .investment-price {
+            font-family: 'Fraunces', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .investment-period {
+            color: var(--text-medium);
+            font-size: 1.2rem;
+        }
+
+        .investment-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .investment-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 16px;
+        }
+
+        .investment-item-value {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .investment-item-label {
+            color: var(--text-medium);
+            font-size: 1rem;
+        }
+
+        .roi-banner {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--gradient-1);
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .roi-banner-text {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .roi-banner-value {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient-2);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+            margin-bottom: 2rem;
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+        }
+
+        .cta-timeline {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem 3rem;
+            border-radius: 20px;
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .cta-timeline strong {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+                text-align: left !important;
+                padding-left: 2rem !important;
+                padding-right: 2rem !important;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .investment-container {
+                padding: 3rem 2rem;
+            }
+
+            .investment-price {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Scroll animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">🤖</div>
+            <h1>João Porto<br>Chief of Staff</h1>
+            <p class="hero-subtitle">Um assistente de IA para te ajudar com WhatsApp e doutorado</p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O Que A Gente Identificou</h2>
+                <p class="section-subtitle">Alguns desafios que você enfrenta no dia a dia</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <span class="problem-icon">💬</span>
+                    <h3 class="problem-title">WhatsApp Descontrolado</h3>
+                    <p class="problem-description">Mensagens de pacientes se acumulam, respostas atrasam, e às vezes você simplesmente esquece de responder alguém.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">⏰</span>
+                    <h3 class="problem-title">SLA em Risco</h3>
+                    <p class="problem-description">Não há controle de tempo de resposta. Uma emergência pode passar despercebida no meio de tantas mensagens.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">📚</span>
+                    <h3 class="problem-title">Doutorado em Standby</h3>
+                    <p class="problem-description">Pilhas de artigos científicos para ler, mas sem tempo para sentar e estudar com a rotina corrida.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">🚗</span>
+                    <h3 class="problem-title">Tempo Morto Desperdiçado</h3>
+                    <p class="problem-description">Horas no carro entre consultório, universidade e casa. Tempo que poderia ser aproveitado para avançar no PhD.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">A Solução</h2>
+                <p class="section-subtitle">Um assistente que aprende sua rotina e se adapta ao seu jeito de trabalhar</p>
+            </div>
+            <div class="solution-cards">
+                <div class="solution-card">
+                    <div class="solution-header">
+                        <span class="solution-icon">📱</span>
+                        <h3 class="solution-title">WhatsApp Manager</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Monitora suas mensagens do WhatsApp 24 horas por dia</li>
+                            <li>Categoriza automaticamente por urgência e aprende seus padrões</li>
+                            <li>Ajusta alertas baseado no SEU ritmo real de resposta</li>
+                            <li>Detecta quando algo está fora do padrão (ex: urgência não respondida)</li>
+                            <li>Se adapta a mudanças na rotina automaticamente</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-header">
+                        <span class="solution-icon">🎧</span>
+                        <h3 class="solution-title">Scholar Flow</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Você configura suas fontes favoritas (journals, tópicos da tese)</li>
+                            <li>IA busca artigos relevantes automaticamente nessas fontes</li>
+                            <li>Gera podcasts conversacionais de 12-15 minutos em português</li>
+                            <li>Podcasts levam um tempo para serem gerados — ideal preparar os tópicos à noite para ter o conteúdo pronto no dia seguinte</li>
+                            <li>Pode gerar até podcasts grandes, mas precisaria de mais tempo</li>
+                            <li>Aprende que tipo de conteúdo você mais aproveita</li>
+                            <li>Prepara podcasts antes dos seus deslocamentos habituais</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Como Vai Funcionar</h2>
+                <p class="section-subtitle">A ideia é não mudar sua rotina atual</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Usa WhatsApp Normalmente</h3>
+                    <p class="step-description">Você continua usando o WhatsApp como sempre. Pacientes mandam mensagens, você responde.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Assistente Roda em Segundo Plano</h3>
+                    <p class="step-description">O sistema monitora, categoriza e organiza tudo automaticamente.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Recebe Notificações no Telegram</h3>
+                    <p class="step-description">Alertas de mensagens urgentes, lembretes, podcasts prontos e resumos do dia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Como Funciona na Prática</h2>
+                <p class="section-subtitle">Um dia típico com o assistente funcionando</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">07:50 — Manhã</div>
+                        <p class="timeline-description">Você recebe um resumo das mensagens pendentes do WhatsApp, organizadas por urgência.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">11:30 — Durante o Trabalho</div>
+                        <p class="timeline-description">Uma mensagem urgente chega no WhatsApp. O sistema detecta a urgência e te envia um alerta imediato no Telegram: "Mensagem de emergência do paciente P003".</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">13:00 — Almoço/Carro</div>
+                        <p class="timeline-description">No caminho para a universidade, recebe notificação que o podcast do artigo está pronto. Escuta enquanto dirige.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-time">21:00 — Noite</div>
+                        <p class="timeline-description">Resumo do dia: 8 mensagens respondidas, SLA 95% dentro do prazo, 2 podcasts escutados. Sugestões para amanhã: revisar 3 mensagens pendentes categoria "dúvida".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O Que Precisamos</h2>
+                <p class="section-subtitle">Custo mensal para manter o sistema funcionando</p>
+            </div>
+            <div class="investment-container">
+                <div class="investment-header">
+                    <div class="investment-price">R$ 80</div>
+                    <p class="investment-period">por mês</p>
+                </div>
+                <div class="investment-breakdown">
+                    <div class="investment-item">
+                        <div class="investment-item-value">R$ 30</div>
+                        <p class="investment-item-label">Servidor (VPS)</p>
+                    </div>
+                    <div class="investment-item">
+                        <div class="investment-item-value">R$ 50</div>
+                        <p class="investment-item-label">IA (Claude API)</p>
+                    </div>
+                    <div class="investment-item">
+                        <div class="investment-item-value">R$ 0</div>
+                        <p class="investment-item-label">Todo o resto é grátis</p>
+                    </div>
+                </div>
+                <div class="roi-banner">
+                    <p class="roi-banner-text">Tempo que você ganha de volta:</p>
+                    <div class="roi-banner-value">~39 horas/mês</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intelligence Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Inteligência Adaptativa</h2>
+                <p class="section-subtitle">O sistema analisa seu comportamento e se adapta à sua rotina ao longo do tempo</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">📊</div>
+                    <h3 class="step-title">Semanas 1-2: Observação</h3>
+                    <p class="step-description">O assistente observa silenciosamente: quando você responde mensagens, horários de deslocamento, preferências de artigos, padrões de rotina.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">🧠</div>
+                    <h3 class="step-title">Semanas 3+: Adaptação</h3>
+                    <p class="step-description">Começa a se antecipar: prepara podcasts antes dos deslocamentos, ajusta alertas baseado no seu ritmo real, sugere conteúdo relevante.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">⚡</div>
+                    <h3 class="step-title">Mês 2+: Predição</h3>
+                    <p class="step-description">Detecta anomalias, identifica preferências baseado no histórico, se adapta a mudanças de rotina automaticamente. Quanto mais usa, mais preciso fica.</p>
+                </div>
+            </div>
+
+            <div class="problem-grid" style="margin-top: 4rem;">
+                <div class="problem-card">
+                    <span class="problem-icon">🎯</span>
+                    <h3 class="problem-title">Identifica Padrões</h3>
+                    <p class="problem-description">"Terça você sempre se desloca às 13h, então preparo o podcast às 12h50"</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">⏱️</span>
+                    <h3 class="problem-title">Ajusta SLAs</h3>
+                    <p class="problem-description">"Emergências você responde em 12min, dúvidas em 6h. Ajusto os alertas para seu ritmo."</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">📚</span>
+                    <h3 class="problem-title">Filtra Conteúdo</h3>
+                    <p class="problem-description">"90% dos artigos de Terapia Cognitiva você aproveita. Vou priorizar esse tema."</p>
+                </div>
+                <div class="problem-card">
+                    <span class="problem-icon">🔔</span>
+                    <h3 class="problem-title">Detecta Anomalias</h3>
+                    <p class="problem-description">"Você não respondeu nenhuma mensagem desde 8h. Tem 2 urgentes aguardando."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Casos de Uso</h2>
+                <p class="section-subtitle">Situações reais onde o assistente faz diferença</p>
+            </div>
+
+            <div class="solution-cards">
+                <div class="solution-card">
+                    <div class="solution-header">
+                        <span class="solution-icon">✈️</span>
+                        <h3 class="solution-title">Congressos e Eventos</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Detecta que você está viajando (padrão de mensagens diferente)</li>
+                            <li>Muda automaticamente para "modo evento"</li>
+                            <li>Segura mensagens não urgentes e faz resumo diário às 20h</li>
+                            <li>Prepara podcasts para voos e deslocamentos</li>
+                            <li>Volta ao modo normal quando retorna à rotina</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header" style="background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);">
+                        <span class="solution-icon">🏖️</span>
+                        <h3 class="solution-title">Período de Férias</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Reconhece padrão de férias (volume menor de mensagens)</li>
+                            <li>Ajusta expectativas de SLA automaticamente</li>
+                            <li>Filtra apenas urgências reais</li>
+                            <li>Prepara material de estudo para quando quiser</li>
+                            <li>Resumo semanal ao invés de diário</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header" style="background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);">
+                        <span class="solution-icon">🔥</span>
+                        <h3 class="solution-title">Semana Atípica</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Detecta quando a rotina muda (ex: semana com muitos atendimentos)</li>
+                            <li>Ajusta alertas para não sobrecarregar</li>
+                            <li>Prioriza apenas o essencial</li>
+                            <li>Sugere conteúdo mais leve (podcasts curtos)</li>
+                            <li>Te dá mais espaço para respirar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                        <span class="solution-icon">🎓</span>
+                        <h3 class="solution-title">Preparação Defesa de Tese</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Identifica blocos longos de estudo no padrão</li>
+                            <li>Prepara material relevante antecipadamente</li>
+                            <li>Agrupa podcasts por capítulo da tese</li>
+                            <li>Minimiza interrupções durante estudo focado</li>
+                            <li>Alertas só para emergências reais</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header" style="background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%);">
+                        <span class="solution-icon">📱</span>
+                        <h3 class="solution-title">Acúmulo de Mensagens</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Volta de fim de semana com 40 mensagens acumuladas</li>
+                            <li>Sistema já categorizou tudo por prioridade</li>
+                            <li>Mostra: 2 emergências, 8 agendamentos, 30 dúvidas/feedback</li>
+                            <li>Sugere ordem de resposta otimizada</li>
+                            <li>Acompanha progresso em tempo real</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-header" style="background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);">
+                        <span class="solution-icon">📖</span>
+                        <h3 class="solution-title">Descoberta de Padrões</h3>
+                    </div>
+                    <div class="solution-body">
+                        <ul class="solution-features">
+                            <li>Identifica temas que você mais consome</li>
+                            <li>Conecta artigos relacionados automaticamente</li>
+                            <li>Sugere novas fontes baseado no que funciona</li>
+                            <li>Detecta gaps no conhecimento (tópicos não cobertos)</li>
+                            <li>Insights: "80% do conteúdo é sobre X, só 5% sobre Y"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">O Que Pode Melhorar</h2>
+                <p class="section-subtitle">Estimativas baseadas no uso típico</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-number">4h20</div>
+                    <p class="benefit-label">Tempo médio de resposta<br>(antes: 7h30)</p>
+                    <span class="benefit-change">-42%</span>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-number">0-1</div>
+                    <p class="benefit-label">Mensagens esquecidas por semana<br>(antes: 5-8)</p>
+                    <span class="benefit-change">-90%</span>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-number">87%</div>
+                    <p class="benefit-label">Do tempo morto aproveitado<br>(antes: 0%)</p>
+                    <span class="benefit-change">+∞</span>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-number">2x</div>
+                    <p class="benefit-label">Velocidade do progresso no doutorado<br>(lendo mais artigos)</p>
+                    <span class="benefit-change">+100%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
